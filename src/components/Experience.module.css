@@ -1,0 +1,186 @@
+.expSection {
+  position: relative;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.timelineLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(86,204,242,0.28), rgba(107,70,255,0.22), transparent);
+  transform: translateX(-50%);
+}
+
+/* Timeline Item */
+.timelineItem {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Node */
+.node {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  z-index: 2;
+}
+
+.nodeInner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--node-color, var(--neon-cyan));
+  box-shadow: 0 0 15px var(--node-color, var(--neon-cyan));
+  position: relative;
+  z-index: 2;
+}
+
+.nodePulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--node-color, #00f5ff);
+  opacity: 0.4;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* Exp Card */
+.expCard {
+  width: calc(50% - 40px);
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(234,240,255,0.04);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.expCard:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.expCard.left {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.expCard.right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.cardTopLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--exp-color, #00f5ff);
+  opacity: 0.5;
+  box-shadow: 0 0 10px var(--exp-color, #00f5ff);
+}
+
+/* Header */
+.expHeader {
+  margin-bottom: 14px;
+}
+
+.expPeriod {
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.expRole {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 6px 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.expCompany {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.expLocation {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* Description */
+.expDesc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* Achievements */
+.achievements {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.achieveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timelineLine {
+    left: 20px;
+  }
+
+  .node {
+    left: 20px;
+    top: 20px;
+  }
+
+  .timelineItem {
+    flex-direction: column;
+  }
+
+  .expCard {
+    width: 100%;
+    margin-left: 48px !important;
+    margin-right: 0 !important;
+  }
+}

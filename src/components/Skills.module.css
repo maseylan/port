@@ -1,0 +1,250 @@
+.skillsSection {
+  position: relative;
+  overflow: hidden;
+}
+
+.bgAccent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 90, 242, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Categories Grid */
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* Category Card */
+.categoryCard {
+  padding: 28px;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(234,240,255,0.04);
+  border-radius: 20px;
+  transition: border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.categoryCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cat-color);
+  box-shadow: 0 0 15px var(--cat-color);
+  opacity: 0.7;
+}
+
+.categoryCard:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.categoryDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cat-color);
+  box-shadow: 0 0 10px var(--cat-color);
+}
+
+.categoryTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Skills */
+.skillsList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skillItem {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.skillInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skillName {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.skillLevel {
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--cat-color);
+  font-weight: 700;
+}
+
+/* Progress Bar */
+.progressTrack {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: visible;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 3px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.progressGlow {
+  height: 100%;
+  border-radius: 3px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.5;
+  filter: blur(4px);
+}
+
+/* Tech Cloud */
+.techCloud {
+  text-align: center;
+}
+
+.techCloudLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+
+.techMarquee {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 2px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.techMarqueeRow {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  gap: 12px;
+  animation: techMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.techMarqueeRow.reverse {
+  animation-name: techMarqueeReverse;
+  animation-duration: 32s;
+}
+
+.techMarquee:hover .techMarqueeRow {
+  animation-play-state: paused;
+}
+
+.techTag {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(86,204,242,0.08);
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: default;
+  transition: all 0.25s ease;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.techTag:hover {
+  color: #00f5ff;
+  border-color: rgba(0, 245, 255, 0.35);
+  background: rgba(0, 245, 255, 0.06);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.15);
+}
+
+@keyframes techMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes techMarqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .techMarquee {
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+
+  .techMarqueeRow {
+    animation-duration: 22s;
+  }
+
+  .techMarqueeRow.reverse {
+    animation-duration: 26s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techMarqueeRow,
+  .techMarqueeRow.reverse {
+    animation: none;
+    min-width: 0;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .techTag[aria-hidden='true'] {
+    display: none;
+  }
+}
